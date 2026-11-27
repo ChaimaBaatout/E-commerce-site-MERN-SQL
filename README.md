@@ -1,11 +1,34 @@
-# MaBoutique : e-commerce (MySQL · Express · React · Node)
+# MaBoutique : e-commerce (MySQL · Express · Node · HTML/JS)
 
-Une stack « MERN » où MongoDB est remplacé par une base **SQL (MySQL)** via l'ORM **Sequelize**.
+Site e-commerce organisé en **MVC** :
+
+- **Modèle** : tables SQL (MySQL) définies avec l'ORM **Sequelize**
+- **Vue** : pages **HTML / CSS / JavaScript** classiques (aucun framework)
+- **Contrôleur** : fonctions Express qui reçoivent les requêtes et utilisent les modèles
 
 ```
-server/   API REST Express + Sequelize (MySQL)
-client/   Frontend React (Vite + React Router + Axios)
+server/
+  src/
+    config/db.js            connexion à la base (MySQL ou SQLite)
+    models/                 MODÈLES : User, Category, Product, Order, OrderItem (+ index.js = relations)
+    controllers/            CONTRÔLEURS : authController, productController, orderController
+    routes/                 URL -> contrôleur : authRoutes, productRoutes, orderRoutes
+    middleware/auth.js      vérification du token JWT et du rôle admin
+    app.js                  point d'entrée : Express, API et fichiers statiques
+    seed.js                 données de démonstration
+public/                     VUES (servies par Express)
+  index.html  product.html  cart.html  checkout.html
+  login.html  register.html  orders.html  admin.html
+  css/style.css
+  js/
+    api.js                  fetch vers l'API + fonctions utilitaires
+    auth.js                 connexion / déconnexion / pages protégées
+    cart.js                 panier (localStorage)
+    layout.js               barre de navigation commune
+    pages/                  un fichier JS par page HTML
 ```
+
+Chemin d'une requête : **page HTML → `fetch('/api/...')` → route → contrôleur → modèle (SQL) → JSON → la page met à jour le HTML.**
 
 ## Fonctionnalités
 
@@ -38,7 +61,7 @@ Installez MySQL (ou XAMPP/WAMP), puis créez la base :
 CREATE DATABASE ecommerce;
 ```
 
-### 2. Serveur
+### 2. Lancer le site
 
 ```powershell
 cd server
@@ -48,33 +71,32 @@ npm run seed             # crée les tables + données de démo (efface les donn
 npm run dev              # http://localhost:5000
 ```
 
+Un seul serveur sert à la fois l'API et les pages HTML : ouvrez **http://localhost:5000**.
+
 > Pas de MySQL sous la main ? Mettez `DB_DIALECT=sqlite` dans `.env` : un fichier `database.sqlite` sera utilisé.
 
-### 3. Client
-
-```powershell
-cd client
-npm install
-npm run dev              # http://localhost:5173
-```
+> Les pages utilisent des modules JavaScript (`<script type="module">`) : ouvrez-les via le serveur
+> (http://localhost:5000), pas en double-cliquant sur le fichier HTML.
 
 Compte admin de démo : **admin@shop.com / admin123**
 
 ## API
 
-| Méthode | Route                       | Accès   |
-|---------|-----------------------------|---------|
-| POST    | `/api/auth/register`        | public  |
-| POST    | `/api/auth/login`           | public  |
-| GET     | `/api/auth/me`              | connecté |
-| GET     | `/api/products?search=&category=` | public |
-| GET     | `/api/products/categories`  | public  |
-| GET     | `/api/products/:id`         | public  |
-| POST/PUT/DELETE | `/api/products[/:id]` | admin |
-| POST    | `/api/orders`               | connecté |
-| GET     | `/api/orders/mine`          | connecté |
-| GET     | `/api/orders`               | admin   |
-| PUT     | `/api/orders/:id/status`    | admin   |
+| Méthode | Route                       | Contrôleur                 | Accès   |
+|---------|-----------------------------|----------------------------|---------|
+| POST    | `/api/auth/register`        | `authController.register`  | public  |
+| POST    | `/api/auth/login`           | `authController.login`     | public  |
+| GET     | `/api/auth/me`              | `authController.me`        | connecté |
+| GET     | `/api/products?search=&category=` | `productController.getProducts` | public |
+| GET     | `/api/products/categories`  | `productController.getCategories` | public |
+| GET     | `/api/products/:id`         | `productController.getProduct` | public |
+| POST    | `/api/products`             | `productController.createProduct` | admin |
+| PUT     | `/api/products/:id`         | `productController.updateProduct` | admin |
+| DELETE  | `/api/products/:id`         | `productController.deleteProduct` | admin |
+| POST    | `/api/orders`               | `orderController.createOrder` | connecté |
+| GET     | `/api/orders/mine`          | `orderController.getMyOrders` | connecté |
+| GET     | `/api/orders`               | `orderController.getAllOrders` | admin |
+| PUT     | `/api/orders/:id/status`    | `orderController.updateOrderStatus` | admin |
 
 ## Pistes d'amélioration
 

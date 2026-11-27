@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panier – MaBoutique</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header id="navbar" class="navbar"></header>
+
+    <main class="container">
+      <h1>Panier</h1>
+      <p id="empty" class="hidden">Votre panier est vide. <a href="index.html">Voir les produits</a></p>
+
+      <div id="cart">
+        <table class="table">
+          <thead>
+            <tr><th>Produit</th><th>Prix</th><th>Quantité</th><th>Sous-total</th><th></th></tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+        <div class="summary">
+          <h2>Total : <span id="total"></span></h2>
+          <a href="checkout.html" class="button">Passer la commande</a>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/pages/cart.js"></script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f6f7fb;
+  color: #1f2937;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0.4em 0; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+main.container { padding-top: 24px; padding-bottom: 48px; }
+.muted { color: #6b7280; }
+.error { color: #b91c1c; }
+.row { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+
+/* Navbar */
+.navbar { background: #111827; color: #fff; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.logo { font-weight: 700; font-size: 1.3rem; }
+nav { display: flex; gap: 18px; align-items: center; }
+nav a.active { color: #fbbf24; }
+.badge { background: #fbbf24; color: #111827; border-radius: 999px; padding: 0 7px; font-size: 0.8rem; font-weight: 700; }
+
+/* Boutons & champs */
+button {
+  background: #4f46e5; color: #fff; border: 0; border-radius: 8px;
+  padding: 8px 14px; cursor: pointer; font-size: 0.95rem;
+}
+button:hover { filter: brightness(1.1); }
+button:disabled { background: #9ca3af; cursor: not-allowed; }
+button.secondary { background: #e5e7eb; color: #111827; }
+button.danger { background: #dc2626; }
+button.link { background: none; padding: 0; color: #fff; }
+input, select, textarea {
+  padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; font-family: inherit; width: 100%;
+}
+
+/* Catalogue */
+.filters { display: flex; gap: 12px; margin-bottom: 20px; }
+.filters select { max-width: 240px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+.card-body { padding: 12px 14px 16px; }
+.card h3 { font-size: 1.05rem; }
+
+.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; background: #fff; padding: 24px; border-radius: 12px; }
+.detail img { width: 100%; border-radius: 10px; }
+.price { font-size: 1.6rem; font-weight: 700; color: #4f46e5; }
+@media (max-width: 700px) { .detail { grid-template-columns: 1fr; } nav { gap: 10px; font-size: .9rem; } }
+
+/* Tableaux */
+.table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; margin-top: 16px; }
+.table th, .table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; text-align: left; vertical-align: middle; }
+.table th { background: #f9fafb; font-size: 0.85rem; text-transform: uppercase; color: #6b7280; }
+.thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
+.summary { display: flex; justify-content: flex-end; align-items: center; gap: 20px; margin-top: 20px; }
+
+/* Formulaires */
+.form { background: #fff; max-width: 420px; margin: 0 auto; padding: 24px; border-radius: 12px; display: flex; flex-direction: column; gap: 14px; }
+.form.wide { max-width: none; }
+.form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.form-grid .full { grid-column: 1 / -1; }
+@media (max-width: 700px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Commandes */
+.order { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 14px; }
+.status { padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; background: #e5e7eb; }
+.status.payee, .status.livree { background: #d1fae5; color: #065f46; }
+.status.expediee { background: #dbeafe; color: #1e40af; }
+.status.annulee { background: #fee2e2; color: #991b1b; }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+
+/* Ajouts pour la version HTML/JS */
+.hidden { display: none !important; }
+a.button {
+  display: inline-block; background: #4f46e5; color: #fff; border-radius: 8px; padding: 8px 14px;
+}
+a.button:hover { filter: brightness(1.1); }
+.order ul { margin: 8px 0; padding-left: 20px; }

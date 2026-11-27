@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Livraison – MaBoutique</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header id="navbar" class="navbar"></header>
+
+    <main class="container">
+      <form id="checkout-form" class="form">
+        <h1>Livraison</h1>
+        <label>Adresse <input name="address" required /></label>
+        <label>Ville <input name="city" required /></label>
+        <label>Téléphone <input name="phone" required /></label>
+        <p>Total à payer à la livraison : <strong id="total"></strong></p>
+        <p id="error" class="error"></p>
+        <button id="submit-btn">Confirmer la commande</button>
+      </form>
+    </main>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/pages/checkout.js"></script>
+  </body>
+</html>

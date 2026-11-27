@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscription – MaBoutique</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header id="navbar" class="navbar"></header>
+
+    <main class="container">
+      <form id="register-form" class="form">
+        <h1>Inscription</h1>
+        <label>Nom <input name="name" required /></label>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Mot de passe <input type="password" name="password" required minlength="6" /></label>
+        <p id="error" class="error"></p>
+        <button>Créer mon compte</button>
+        <p>Déjà inscrit ? <a href="login.html">Connectez-vous</a></p>
+      </form>
+    </main>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/pages/register.js"></script>
+  </body>
+</html>

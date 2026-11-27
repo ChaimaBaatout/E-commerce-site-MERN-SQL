@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produit – MaBoutique</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header id="navbar" class="navbar"></header>
+
+    <main class="container">
+      <p id="message">Chargement…</p>
+      <div id="product" class="detail hidden">
+        <img id="image" alt="" />
+        <div>
+          <small class="muted" id="category"></small>
+          <h1 id="name"></h1>
+          <p class="price" id="price"></p>
+          <p id="description"></p>
+          <p class="muted" id="stock"></p>
+          <div class="row" id="buy">
+            <input type="number" id="qty" min="1" value="1" style="width: 80px" />
+            <button id="add-btn">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/pages/product.js"></script>
+  </body>
+</html>
