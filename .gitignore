@@ -4,3 +4,4 @@ dist/
 database.sqlite
 *.log
 .claude/
+deploy/

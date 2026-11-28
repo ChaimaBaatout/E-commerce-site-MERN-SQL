@@ -15,7 +15,7 @@ app.use(cors());
 app.use(express.json());
 
 // Vues : pages HTML, CSS et JavaScript du dossier public/
-app.use(express.static(path.join(__dirname, '../../public')));
+app.use(express.static(path.join(__dirname, '../public')));
 
 // API (routes -> contrôleurs -> modèles)
 app.use('/api/auth', authRoutes);
